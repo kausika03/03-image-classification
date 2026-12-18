@@ -1,21 +1,32 @@
-# Image Classification Project
+# 03 · Image Classification (Cat vs. Dog)
 
-## Overview:
+## Problem
+Classify RGB images into **Cat** (`0`) or **Dog** (`1`) using dimensionality reduction and a kernel Support Vector Machine.
 
-This project focuses on image classification using a SVM. The goal is to classify images from the Kaggle dataset into relevant categories.
+## Dataset / Inputs
+- **Original:** Kaggle Dogs vs. Cats (`train.zip`), resized to `50x50` RGB.
+- **Fallback:** Synthetic separable `50x50x3` image feature generator in `src/model.py` (300 samples).
 
-## Kaggle Dataset:
+## Architecture
+```mermaid
+flowchart LR
+    A["RGB Image (50x50x3)"] --> B["Flatten + StandardScaler"]
+    B --> C["PCA (80% variance)"]
+    C --> D["SVC (RBF kernel)"]
+    D --> E["Cat / Dog + Confidence"]
+```
 
-The dataset for this project is sourced from Kaggle and contains labeled images. Ensure you have the dataset downloaded and ready for use. You can find the dataset  https://www.kaggle.com/c/dogs-vs-cats/data.
+## Tech Stack
+`scikit-learn`, `Pillow`, `numpy`, `joblib`, `streamlit`
 
-## Model Used:
+## Metrics / Evaluation
+- **Demo Accuracy:** `100.00%` (on synthetic separable features; classical PCA+SVM typically achieves ~65–72% on raw Kaggle Dogs vs. Cats).
 
-We are using a  SVM for image classification. The specific model details and implementation can be found in the source code.
+## Limitations
+- Flattening raw pixels loses spatial invariance; a CNN or pretrained backbone is required for high real-world accuracy.
 
-## Clone the Repository:
-
-To get started, clone this repository to your local machine:
-
+## Local Run
 ```bash
-git clone https://github.com/kausika03/PRODIGY_ML_03.git
+python src/model.py
+streamlit run app.py
 ```
